@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 1000 1000" overflow="hidden">
+  <title>Pochette Zicmu · Orbite · éclair</title>
+  <defs>
+      <pattern id="zicmu-1fe3061-grid" width="108" height="108" patternUnits="userSpaceOnUse">
+        <rect width="108" height="108" fill="#FFFAF0"/>
+        <path d="M0 108V0H108" fill="none" stroke="#191525" stroke-width="5"/>
+      </pattern>
+      <pattern id="zicmu-1fe3061-stripes" width="51" height="51" patternUnits="userSpaceOnUse" patternTransform="rotate(65)">
+        <rect width="51" height="51" fill="#FFFAF0"/>
+        <rect width="24" height="51" fill="#191525"/>
+      </pattern>
+      <pattern id="zicmu-1fe3061-dashes" width="108" height="102" patternUnits="userSpaceOnUse" patternTransform="rotate(49)">
+        <rect width="108" height="102" fill="#FFFAF0"/>
+        <path d="M17 24l14-9M68 19l7 16M38 64l-5 13M77 77l14-8M2 94l10-5" fill="none" stroke="#191525" stroke-width="7" stroke-linecap="round"/>
+      </pattern>
+    </defs>
+  <g transform="translate(1000 0) scale(-1 1)"><rect x="0" y="0" width="1000" height="1000" fill="#48D6CE"/><circle cx="760" cy="680" r="427" fill="url(#zicmu-1fe3061-grid)" stroke="#191525" stroke-width="10"/><circle cx="165" cy="218" r="148" fill="url(#zicmu-1fe3061-dashes)" stroke="#191525" stroke-width="10"/><polygon points="0,730 292,531 379,1000 0,1000" fill="#FFED00" stroke="#191525" stroke-width="9"/><g transform="translate(780 195) rotate(-18) scale(2.3)">
+      <g transform="translate(4 4)" fill="#191525" stroke="#191525" stroke-width="2.2"><path d="M-51-5L-9-45L51 5L9 45Z"/></g>
+      <g fill="#FFED00" stroke="#191525" stroke-width="2.2"><path d="M-51-5L-9-45L51 5L9 45Z"/></g>
+    </g><g transform="translate(226 295) rotate(2) scale(1.2516615281114356)">
+      <g transform="translate(4 4)" fill="#191525" stroke="#191525" stroke-width="2.2"><path d="M-51-5L-9-45L51 5L9 45Z"/></g>
+      <g fill="#FFED00" stroke="#191525" stroke-width="2.2"><path d="M-51-5L-9-45L51 5L9 45Z"/></g>
+    </g><g transform="translate(578.5 609.3333333333334) rotate(-2) scale(5.061282288981602)">
+      <g transform="translate(4 4)" fill="#191525" stroke="#191525" stroke-width="2.2"><path d="M-9-48H22L5-15H43L-27 51L-13 8H-43Z"/></g>
+      <g fill="#F66CAF" stroke="#191525" stroke-width="2.2"><path d="M-9-48H22L5-15H43L-27 51L-13 8H-43Z"/></g>
+    </g></g>
+</svg>

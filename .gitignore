@@ -1,0 +1,25 @@
+# This repository contains the maintained application and specifications only.
+/*
+!/.gitignore
+!/README.md
+!/MOBILE_APPLICATION_DEVELOPER_BRIEF.md
+!/UX_SCREEN_ANALYSIS.md
+!/android-local-player/
+
+# Local tools, signing credentials and generated build/test output.
+**/.tooling
+**/.signing
+**/build/
+**/__pycache__/
+**/.DS_Store
+**/*.jks
+**/*.keystore
+**/*.password
+**/.env
+**/.env.*
+android-local-player/SOURCE_MANIFEST.sha256
+android-local-player/tests/*
+!android-local-player/tests/*.py
+!android-local-player/tests/*.cjs
+!android-local-player/tests/*.js
+!android-local-player/tests/*.java

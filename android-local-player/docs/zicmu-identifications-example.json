@@ -1,0 +1,21 @@
+{
+  "format": "zicmu-identifications",
+  "version": 3,
+  "application": "Zicmu",
+  "applicationVersion": "1.9.0",
+  "artworkStorage": "separate-zip",
+  "tracks": [
+    {
+      "fileName": "My song.flac",
+      "relativePath": "My folder",
+      "metadata": {
+        "title": "Track title",
+        "artist": "Artist or band",
+        "album": "Album name",
+        "trackNumber": 3,
+        "group": "Band name",
+        "genre": "Ambient"
+      }
+    }
+  ]
+}

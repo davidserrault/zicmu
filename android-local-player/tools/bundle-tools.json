@@ -1,0 +1,7 @@
+{
+  "bundletoolVersion": "1.18.3",
+  "bundletoolSha256": "a099cfa1543f55593bc2ed16a70a7c67fe54b1747bb7301f37fdfd6d91028e29",
+  "aapt2Version": "9.5.1-16666295",
+  "aapt2Url": "https://dl.google.com/dl/android/maven2/com/android/tools/build/aapt2/9.5.1-16666295/aapt2-9.5.1-16666295-osx.jar",
+  "aapt2JarSha256": "a43df4c45549e8a877a8d61b130ee255669eec8a36064f2fc8cd58206457f2a3"
+}

@@ -1,0 +1,32 @@
+/* Shared press feedback. The overlay never changes a control's content or layout. */
+:root{
+  --interaction-ripple-opacity:.08;
+  --interaction-ripple-expansion:420ms;
+  --interaction-ripple-fade:160ms;
+}
+.interaction-ripple-surface{
+  position:fixed;
+  z-index:10000;
+  overflow:hidden;
+  contain:strict;
+  pointer-events:none!important;
+  user-select:none;
+  opacity:1;
+  transition:opacity var(--interaction-ripple-fade) linear;
+}
+.interaction-ripple-wave{
+  position:absolute;
+  display:block;
+  border-radius:50%;
+  background:currentColor;
+  opacity:var(--interaction-ripple-opacity);
+  transform:scale(0);
+  transform-origin:center;
+  animation:zicmu-ripple-expand var(--interaction-ripple-expansion) cubic-bezier(.2,0,0,1) forwards;
+}
+.interaction-ripple-surface.is-released{opacity:0}
+@keyframes zicmu-ripple-expand{to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){
+  .interaction-ripple-surface{display:none;transition:none}
+  .interaction-ripple-wave{animation:none}
+}

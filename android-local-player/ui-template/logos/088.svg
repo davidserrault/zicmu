@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 1000 1000" overflow="hidden">
+  <title>Pochette Zicmu · Pistes obliques · cercle</title>
+  <defs>
+      <pattern id="zicmu-fvpyhs-grid" width="78" height="78" patternUnits="userSpaceOnUse">
+        <rect width="78" height="78" fill="#FFFAF0"/>
+        <path d="M0 78V0H78" fill="none" stroke="#191525" stroke-width="5"/>
+      </pattern>
+      <pattern id="zicmu-fvpyhs-stripes" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(66)">
+        <rect width="48" height="48" fill="#FFFAF0"/>
+        <rect width="23" height="48" fill="#191525"/>
+      </pattern>
+      <pattern id="zicmu-fvpyhs-dashes" width="108" height="102" patternUnits="userSpaceOnUse" patternTransform="rotate(34)">
+        <rect width="108" height="102" fill="#FFFAF0"/>
+        <path d="M17 24l14-9M68 19l7 16M38 64l-5 13M77 77l14-8M2 94l10-5" fill="none" stroke="#191525" stroke-width="7" stroke-linecap="round"/>
+      </pattern>
+    </defs>
+  <g transform="translate(1000 0) scale(-1 1)"><rect x="0" y="0" width="1000" height="1000" fill="url(#zicmu-fvpyhs-stripes)"/><polygon points="-30,-30 1030,-30 1030,218 -30,545" fill="#FFED00" stroke="#191525" stroke-width="9"/><polygon points="0,0 660,0 0,330" fill="#F66CAF" stroke="#191525" stroke-width="9"/><polygon points="1000,1000 1000,670 815,1000" fill="#FFFAF0" stroke="#191525" stroke-width="9"/><g transform="translate(226 740) rotate(14) scale(1.3919626337010413)">
+      <g transform="translate(4 4)" fill="#191525" stroke="#191525" stroke-width="2.2"><path d="M-49 17L-24-12L-5 5L15-26L35-7L49-20L49 6L34 21L17 5L-2 34L-22 16L-38 35Z"/></g>
+      <g fill="#FFED00" stroke="#191525" stroke-width="2.2"><path d="M-49 17L-24-12L-5 5L15-26L35-7L49-20L49 6L34 21L17 5L-2 34L-22 16L-38 35Z"/></g>
+    </g><g transform="translate(521.5 509) rotate(-14) scale(5.542797049763613)">
+      <g transform="translate(4 4)" fill="#191525" stroke="#191525" stroke-width="2.2"><circle r="43"/></g>
+      <g fill="#48D6CE" stroke="#191525" stroke-width="2.2"><circle r="43"/></g>
+    </g></g>
+</svg>

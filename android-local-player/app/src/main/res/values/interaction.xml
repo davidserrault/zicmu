@@ -1,0 +1,4 @@
+<resources>
+    <!-- Matches the common web style's subtle 8% ink press feedback. -->
+    <color name="zicmu_ripple">#14191525</color>
+</resources>

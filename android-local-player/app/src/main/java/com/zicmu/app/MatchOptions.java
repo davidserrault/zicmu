@@ -1,0 +1,24 @@
+package com.zicmu.app;
+
+import org.json.*;
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.*;
+import java.util.*;
+import static com.zicmu.app.Metadata.*;
+
+/** Complete compact choices live on disk, outside routine library snapshots and exports. */
+public final class MatchOptions {
+    private final File directory;
+    public MatchOptions(File files){directory=new File(files,"match-options");directory.mkdirs();File[] abandoned=directory.listFiles((d,n)->n.startsWith("choices-")&&n.endsWith(".tmp"));if(abandoned!=null)for(File f:abandoned)f.delete();}
+    private File file(int id){return new File(directory,id+".json");}
+    public synchronized void write(int id,String revision,long time,JSONArray candidates)throws IOException{JSONArray stored=new JSONArray();for(JSONObject candidate:objects(candidates)){JSONObject compact=object();for(Iterator<String> keys=candidate.keys();keys.hasNext();){String key=keys.next();if(!Set.of("recording","acoustid","support","apiOrder").contains(key))put(compact,key,candidate.opt(key));}stored.put(compact);}byte[] bytes=object("revision",revision,"lookupTime",time,"candidates",stored).toString().getBytes(StandardCharsets.UTF_8);if(bytes.length>16*1024*1024)throw new IOException("Album choices are too large");File temp=File.createTempFile("choices-",".tmp",directory);try{Files.write(temp.toPath(),bytes);Files.move(temp.toPath(),file(id).toPath(),StandardCopyOption.REPLACE_EXISTING,StandardCopyOption.ATOMIC_MOVE);}finally{temp.delete();}prune();}
+    private JSONObject read(int id,String revision,long time)throws IOException{File file=file(id);if(!file.isFile()||file.length()>16L*1024*1024)throw new IOException("Full album choices have expired. Identify this track again.");try{JSONObject value=new JSONObject(Files.readString(file.toPath()));if(!revision.equals(value.optString("revision"))||time!=value.optLong("lookupTime"))throw new IOException("Album choices have changed. Reopen identification.");return value;}catch(JSONException e){throw new IOException("Album choices are unavailable",e);}}
+    public synchronized JSONArray candidates(int id,String revision,long time)throws IOException{return read(id,revision,time).optJSONArray("candidates");}
+    public synchronized JSONObject select(int id,String revision,long time,int candidate,int release)throws IOException{JSONObject value=read(id,revision,time),c=value.optJSONArray("candidates").optJSONObject(candidate);if(c==null||release< -1||release>=0&&(c.optJSONArray("releases")==null||c.optJSONArray("releases").optJSONObject(release)==null)||release==-1&&Metadata.objects(c.optJSONArray("releases")).stream().anyMatch(r->!r.optString("title").isBlank()))throw new IOException("Choose a valid album");return Metadata.selected(c,null,release);}
+    public synchronized JSONObject search(int id,String revision,long time,String query,int page)throws IOException{return searchCandidates(read(id,revision,time).optJSONArray("candidates"),query,page,"full");}
+    public static JSONObject searchCandidates(JSONArray candidates,String query,int page,String source){List<JSONObject> matches=new ArrayList<>();String[] words=identityText(query).split(" ");int offset=Math.max(0,page)*100,count=0;Set<String> seen=new HashSet<>();for(int c=0;c<candidates.length();c++){JSONObject candidate=candidates.optJSONObject(c);JSONArray releases=candidate.optJSONArray("releases");if(releases==null)continue;for(int r=0;r<releases.length();r++){JSONObject release=releases.optJSONObject(r);String title=release.optString("title"),text=identityText(title+" "+candidate.optString("artist")+" "+candidate.optString("group")+" "+candidate.optString("title"));if(title.isBlank())continue;boolean found=false;for(String field:new String[]{title,candidate.optString("artist")+" "+candidate.optString("group"),candidate.optString("title")}){String normalized=identityText(field);boolean contains=true;for(String word:words)if(!normalized.contains(word)){contains=false;break;}if(contains){found=true;break;}}if(!found||!seen.add(identityText(title)))continue;if(count>=offset&&matches.size()<100)matches.add(object("candidate",c,"release",r,"album",title,"title",candidate.optString("title"),"artist",candidate.optString("artist"),"trackNumber",release.optInt("trackNumber"),"score",candidate.optDouble("score"),"source",source));count++;}}
+        return object("options",new JSONArray(matches),"count",count,"page",Math.max(0,page),"source",source);}
+    public synchronized void clear(){File[] files=directory.listFiles();if(files!=null)for(File file:files)file.delete();}
+    private void prune(){File[] entries=directory.listFiles((d,name)->name.endsWith(".json"));if(entries==null)return;Arrays.sort(entries,Comparator.comparingLong(File::lastModified).reversed());long bytes=0;for(int i=0;i<entries.length;i++){bytes+=entries[i].length();if(i>=64||bytes>32L*1024*1024)entries[i].delete();}}
+}

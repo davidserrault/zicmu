@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:zicmu:identifications:3",
+  "title": "Zicmu \u2014 compact exported identifications",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "tracks"
+  ],
+  "properties": {
+    "format": {
+      "const": "zicmu-identifications"
+    },
+    "version": {
+      "const": 3
+    },
+    "application": {
+      "type": "string"
+    },
+    "applicationVersion": {
+      "type": "string"
+    },
+    "exportedAt": {
+      "type": "string"
+    },
+    "artworkStorage": {
+      "const": "separate-zip"
+    },
+    "tracks": {
+      "type": "array",
+      "maxItems": 10000,
+      "items": {
+        "type": "object",
+        "required": [
+          "fileName",
+          "metadata"
+        ],
+        "properties": {
+          "fileName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1024,
+            "pattern": "^[^/\\\\]+$"
+          },
+          "relativePath": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "documentKey": {
+            "type": "string"
+          },
+          "metadata": {
+            "type": "object",
+            "minProperties": 1,
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "artist": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "album": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "group": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "genre": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "trackNumber": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100000
+              },
+              "artwork": {
+                "type": "object",
+                "required": [
+                  "sha256",
+                  "file"
+                ],
+                "properties": {
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  },
+                  "file": {
+                    "type": "string",
+                    "pattern": "^covers/[a-f0-9]{64}\\.jpg$"
+                  }
+                },
+                "additionalProperties": false,
+                "description": "Portable reference to a separate cached JPEG. The file hash and sha256 value must agree."
+              }
+            },
+            "additionalProperties": false,
+            "description": "Only title, artist, album, trackNumber, group, genre and artwork are exported. Unknown values are omitted."
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

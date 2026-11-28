@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 1000 1000" overflow="hidden">
+  <title>Pochette Zicmu · Mosaïque · triangle</title>
+  <defs>
+      <pattern id="zicmu-9fhq2c-grid" width="115" height="115" patternUnits="userSpaceOnUse">
+        <rect width="115" height="115" fill="#FFFAF0"/>
+        <path d="M0 115V0H115" fill="none" stroke="#191525" stroke-width="5"/>
+      </pattern>
+      <pattern id="zicmu-9fhq2c-stripes" width="45" height="45" patternUnits="userSpaceOnUse" patternTransform="rotate(-39)">
+        <rect width="45" height="45" fill="#FFFAF0"/>
+        <rect width="22" height="45" fill="#191525"/>
+      </pattern>
+      <pattern id="zicmu-9fhq2c-dashes" width="108" height="102" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+        <rect width="108" height="102" fill="#FFFAF0"/>
+        <path d="M17 24l14-9M68 19l7 16M38 64l-5 13M77 77l14-8M2 94l10-5" fill="none" stroke="#191525" stroke-width="7" stroke-linecap="round"/>
+      </pattern>
+    </defs>
+  <g><rect x="0" y="0" width="1000" height="1000" fill="#FFFAF0"/><polygon points="0,0 573,0 573,645 0,645" fill="url(#zicmu-9fhq2c-grid)" stroke="#191525" stroke-width="9"/><polygon points="573,0 1000,0 1000,645 573,645" fill="#FFED00" stroke="#191525" stroke-width="9"/><polygon points="0,645 340,645 340,1000 0,1000" fill="#48D6CE" stroke="#191525" stroke-width="9"/><polygon points="340,645 738,645 738,1000 340,1000" fill="url(#zicmu-9fhq2c-stripes)" stroke="#191525" stroke-width="9"/><polygon points="738,645 1000,645 1000,1000 738,1000" fill="url(#zicmu-9fhq2c-dashes)" stroke="#191525" stroke-width="9"/><g transform="translate(813 275) rotate(0) scale(1.7)">
+      
+      <g fill="#FFFAF0" stroke="#191525" stroke-width="2.2"><circle r="43"/></g>
+    </g><g transform="translate(794 740) rotate(-14) scale(1.4946604908211159)">
+      <g transform="translate(4 4)" fill="#191525" stroke="#191525" stroke-width="2.2"><path d="M-49 24A49 49 0 0 1 49 24H25A25 25 0 0 0-25 24Z"/></g>
+      <g fill="#48D6CE" stroke="#191525" stroke-width="2.2"><path d="M-49 24A49 49 0 0 1 49 24H25A25 25 0 0 0-25 24Z"/></g>
+    </g><g transform="translate(401.5 417.3333333333333) rotate(14) scale(5.448867200873792)">
+      <g transform="translate(4 4)" fill="#191525" stroke="#191525" stroke-width="2.2"><path d="M-3-49L50 43H-50Z"/></g>
+      <g fill="#F66CAF" stroke="#191525" stroke-width="2.2"><path d="M-3-49L50 43H-50Z"/></g>
+    </g></g>
+</svg>

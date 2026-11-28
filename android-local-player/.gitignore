@@ -1,0 +1,8 @@
+.tooling/
+.signing/
+build/
+build.log
+__pycache__/
+tests/fixtures/
+tests/*-state.json
+.DS_Store

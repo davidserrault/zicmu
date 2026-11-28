@@ -1,0 +1,27 @@
+import com.zicmu.app.*;
+import org.json.*;
+import java.nio.file.*;
+import java.util.*;
+import static com.zicmu.app.Metadata.object;
+public final class Release14Test {
+ static int checks;static void check(boolean value,String message){if(!value)throw new AssertionError(message);checks++;System.out.println("PASS "+message);}
+ public static void main(String[] args)throws Exception{
+  JSONArray results=new JSONArray();for(int i=0;i<18;i++){JSONArray releases=new JSONArray();for(int r=0;r<25;r++)releases.put(object("id","release-"+i+"-"+r,"title",i==16&&r==23?"Already Here":"Album "+i+" / "+r,"trackNumber",r+1));results.put(object("id","hit-"+i,"score",1-i*.01,"recordings",new JSONArray().put(object("id","recording-"+i,"title","Track "+i,"artist","Example Artist","releases",releases))));}
+  JSONObject response=object("results",results);JSONArray all=Metadata.parseAll(response);check(all.length()==18,"Complete compact lookup keeps every returned recording");check(all.getJSONObject(16).getJSONArray("releases").length()==25,"Complete choices keep album editions beyond previous page limits");
+  JSONObject known=object("title","Another track","artist","example artist","album","Already Here","artwork",object("sha256","a".repeat(64),"cacheKey","a".repeat(64)));Metadata.AlbumLibrary library=new Metadata.AlbumLibrary(object("1",known));Metadata.Selection choice=Metadata.preferred(all,library,null);check(choice.existingAlbum&&choice.candidate==16&&choice.release==23,"Existing album is preferred across all response options, beyond12 candidates and12 editions");
+  check(library.artworkFor(Metadata.selected(all.getJSONObject(16),null,23)).optString("sha256").equals("a".repeat(64)),"Existing album cover can be reused without decoding or another download");
+  JSONArray small=Metadata.cachedCandidates(all,choice);check(small.length()==12&&small.getJSONObject(0).getJSONArray("releases").length()==12,"Routine interface cache stays bounded");check(small.getJSONObject(0).getJSONArray("releases").getJSONObject(0).getString("title").equals("Already Here"),"Preferred album survives compact cache reduction");
+  Metadata.Selection excluded=Metadata.preferred(all,library,known);check(!excluded.existingAlbum&&excluded.candidate==0,"A sole old identification does not reinforce itself on correction");
+  Metadata.Selection noMatch=Metadata.preferred(all,new Metadata.AlbumLibrary(object("1",object("title","T","album","Already Here","artist","Different Artist"))),null);check(!noMatch.existingAlbum&&noMatch.candidate==0,"Same album title from an unrelated artist is not a match");
+  JSONObject idKnown=object("title","Other","album","Different spelling","artist","Other","releaseId","release-17-24","releaseKind","release");check(Metadata.preferred(all,new Metadata.AlbumLibrary(object("1",idKnown)),null).candidate==17,"Existing album identity can match an API edition despite spelling differences");
+  Path temporary=Files.createTempDirectory("zicmu-options-test-");MatchOptions disk=new MatchOptions(temporary.toFile());disk.write(7,"revision",123,all);
+  JSONObject found=disk.search(7,"revision",123,"already here",0);check(found.getInt("count")==1&&found.getJSONArray("options").getJSONObject(0).getInt("candidate")==16,"Album search covers the complete disk-backed response");
+  JSONObject page=disk.search(7,"revision",123,"album",0);check(page.getJSONArray("options").length()==100&&page.getInt("count")==449,"Album choices are paged while count includes every match");check(disk.search(7,"revision",123,"album",1).getJSONArray("options").length()==100,"Later album-choice pages remain available");
+  JSONObject selected=disk.select(7,"revision",123,16,23);check(selected.getString("album").equals("Already Here")&&selected.getInt("trackNumber")==24,"Searching and selecting an uncapped album keeps its track metadata");
+  try{disk.select(7,"revision",124,16,23);throw new AssertionError();}catch(java.io.IOException expected){check(true,"Old album-choice generation cannot overwrite newer results");}
+  JSONObject a=object("id",1,"name","track.wav","sizeBytes",1234,"duration",30),b=object("id",2,"name","copy.wav","sizeBytes",1234,"duration",30),c=object("id",3,"name","track.wav","sizeBytes",1234,"duration",30);JSONObject ma=object("title","Same song","artist","Artist"),mb=object("title","Sáme   song","artist","ARTIST");
+  check(DuplicateTracks.key(a,ma).equals(DuplicateTracks.key(b,mb)),"Duplicate playback identity normalizes identified title and artist");check(!DuplicateTracks.key(a,ma).equals(DuplicateTracks.key(b,object("title","Same song","artist","Other"))),"Equal titles by different artists stay separate");check(DuplicateTracks.key(a,null).equals(DuplicateTracks.key(c,null)),"Unidentified duplicates use matching names");check(!DuplicateTracks.key(a,null).equals(DuplicateTracks.key(b,null)),"Different unidentified filenames are not guessed as duplicates");
+  Map<Integer,JSONObject> tracks=Map.of(1,a,2,b,3,c),metadata=Map.of(1,ma,2,mb);List<Integer> unique=DuplicateTracks.unique(new JSONArray(List.of(1,2,3)),2,tracks::get,metadata::get);check(unique.equals(List.of(2)),"Explicitly selected duplicate is kept as the queue representative");
+  disk.clear();check(temporary.resolve("match-options").toFile().list().length==0,"Clear cache removes complete correction choices");Files.delete(temporary.resolve("match-options"));Files.delete(temporary);System.out.println(checks+" release1.4 checks passed");
+ }
+}

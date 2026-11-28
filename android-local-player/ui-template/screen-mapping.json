@@ -1,0 +1,142 @@
+[
+  {
+    "id": "M01",
+    "spec_screen": "FIRST_USE",
+    "title": "First use",
+    "note": "Choose local folders before any music appears.",
+    "spec_sections": "4.1",
+    "reference_pattern": "New local setup; replaces discovery Home.",
+    "svg": "svg/M01.svg",
+    "png": "png/M01.png"
+  },
+  {
+    "id": "M02",
+    "spec_screen": "COLLECTION",
+    "title": "Collection",
+    "note": "All tracks and locally liked tracks use this collection view.",
+    "spec_sections": "6.1, 6.3",
+    "reference_pattern": "B1 song list + S1 refinements + R3 compact player.",
+    "svg": "svg/M02.svg",
+    "png": "png/M02.png"
+  },
+  {
+    "id": "M03",
+    "spec_screen": "SOURCES",
+    "title": "Selected folders",
+    "note": "Manage selected roots; scanning and recovery stay inside this page.",
+    "spec_sections": "4, 5",
+    "reference_pattern": "New local source management.",
+    "svg": "svg/M03.svg",
+    "png": "png/M03.png"
+  },
+  {
+    "id": "M04",
+    "spec_screen": "FOLDER_DETAIL",
+    "title": "Folder content",
+    "note": "Browse children and play tracks from this folder and its subfolders.",
+    "spec_sections": "6.2",
+    "reference_pattern": "B1 collection-list hierarchy, adapted to folders.",
+    "svg": "svg/M04.svg",
+    "png": "png/M04.png"
+  },
+  {
+    "id": "M05",
+    "spec_screen": "SEARCH",
+    "title": "Local search",
+    "note": "Search the local index and accepted metadata; retain complete filenames.",
+    "spec_sections": "6.4",
+    "reference_pattern": "B1 result rows, scoped to local sources.",
+    "svg": "svg/M05.svg",
+    "png": "png/M05.png"
+  },
+  {
+    "id": "M06",
+    "spec_screen": "PLAYLISTS",
+    "title": "My playlists",
+    "note": "Only user-created playlists referencing local files.",
+    "spec_sections": "7.1",
+    "reference_pattern": "P1 collection pattern; editorial content removed.",
+    "svg": "svg/M06.svg",
+    "png": "png/M06.png"
+  },
+  {
+    "id": "M07",
+    "spec_screen": "PLAYLIST_DETAIL",
+    "title": "Playlist detail",
+    "note": "Show saved manual order, available counts, and local playback actions.",
+    "spec_sections": "7.4",
+    "reference_pattern": "P4/P5 detail hierarchy, simplified for personal playlists.",
+    "svg": "svg/M07.svg",
+    "png": "png/M07.png"
+  },
+  {
+    "id": "M08",
+    "spec_screen": "PLAYLIST_EDITOR",
+    "title": "Playlist editor",
+    "note": "Edit the name, track membership, and order; commit together on Save.",
+    "spec_sections": "7.2",
+    "reference_pattern": "New local editor, extending playlist management.",
+    "svg": "svg/M08.svg",
+    "png": "png/M08.png"
+  },
+  {
+    "id": "M09",
+    "spec_screen": "PLAYER",
+    "title": "Now playing",
+    "note": "One local playback session; filename remains the primary identity.",
+    "spec_sections": "8.2",
+    "reference_pattern": "R1/R2 transport template, stripped of online functions.",
+    "svg": "svg/M09.svg",
+    "png": "png/M09.png"
+  },
+  {
+    "id": "M10",
+    "spec_screen": "QUEUE",
+    "title": "Playback queue",
+    "note": "Reorder or remove upcoming entries without editing the source playlist.",
+    "spec_sections": "8.4",
+    "reference_pattern": "Local destination reached from the reference queue entry.",
+    "svg": "svg/M10.svg",
+    "png": "png/M10.png"
+  },
+  {
+    "id": "M11",
+    "spec_screen": "FILE_DETAILS",
+    "title": "File details",
+    "note": "Separate local file properties, embedded tags, and accepted API metadata.",
+    "spec_sections": "10.2, 18.5",
+    "reference_pattern": "O1 action destination, adapted to local files.",
+    "svg": "svg/M11.svg",
+    "png": "png/M11.png"
+  },
+  {
+    "id": "M12",
+    "spec_screen": "METADATA_LOOKUP",
+    "title": "Identify selected files",
+    "note": "Explicit lookup for one file or selected files; playback remains local.",
+    "spec_sections": "18.2, 18.3, 18.6",
+    "reference_pattern": "New optional API journey; single and batch share this screen family.",
+    "svg": "svg/M12.svg",
+    "png": "png/M12.png"
+  },
+  {
+    "id": "M13",
+    "spec_screen": "MATCH_REVIEW",
+    "title": "Review metadata",
+    "note": "Choose a match and fields before saving metadata to this device.",
+    "spec_sections": "18.4",
+    "reference_pattern": "New review step; no automatic application.",
+    "svg": "svg/M13.svg",
+    "png": "png/M13.png"
+  },
+  {
+    "id": "M14",
+    "spec_screen": "SETTINGS",
+    "title": "Settings",
+    "note": "Manage folders, refresh, and optional metadata preferences/cache.",
+    "spec_sections": "3.1, 18.2, 18.9",
+    "reference_pattern": "Auxiliary local destination; no account or social settings.",
+    "svg": "svg/M14.svg",
+    "png": "png/M14.png"
+  }
+]

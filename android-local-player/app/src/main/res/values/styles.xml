@@ -1,0 +1,15 @@
+<resources>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">@font/archivo</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">#FFFAF0</item>
+        <item name="android:colorAccent">#191525</item>
+        <item name="android:colorControlActivated">#191525</item>
+        <item name="android:colorControlHighlight">@color/zicmu_ripple</item>
+        <item name="android:textColorPrimary">#191525</item>
+        <item name="android:textColorSecondary">#514B5E</item>
+        <item name="android:colorBackground">#FFFAF0</item>
+    </style>
+</resources>

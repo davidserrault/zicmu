@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 1000 1000" overflow="hidden">
+  <title>Pochette Zicmu · Mosaïque · zigzag</title>
+  <defs>
+      <pattern id="zicmu-omicoa-grid" width="104" height="104" patternUnits="userSpaceOnUse">
+        <rect width="104" height="104" fill="#FFFAF0"/>
+        <path d="M0 104V0H104" fill="none" stroke="#191525" stroke-width="5"/>
+      </pattern>
+      <pattern id="zicmu-omicoa-stripes" width="58" height="58" patternUnits="userSpaceOnUse" patternTransform="rotate(54)">
+        <rect width="58" height="58" fill="#FFFAF0"/>
+        <rect width="28" height="58" fill="#191525"/>
+      </pattern>
+      <pattern id="zicmu-omicoa-dashes" width="108" height="102" patternUnits="userSpaceOnUse" patternTransform="rotate(5)">
+        <rect width="108" height="102" fill="#FFFAF0"/>
+        <path d="M17 24l14-9M68 19l7 16M38 64l-5 13M77 77l14-8M2 94l10-5" fill="none" stroke="#191525" stroke-width="7" stroke-linecap="round"/>
+      </pattern>
+    </defs>
+  <g transform="translate(1000 0) scale(-1 1)"><rect x="0" y="0" width="1000" height="1000" fill="#FFFAF0"/><polygon points="0,0 612,0 612,645 0,645" fill="url(#zicmu-omicoa-grid)" stroke="#191525" stroke-width="9"/><polygon points="612,0 1000,0 1000,645 612,645" fill="#48D6CE" stroke="#191525" stroke-width="9"/><polygon points="0,645 340,645 340,1000 0,1000" fill="#FFED00" stroke="#191525" stroke-width="9"/><polygon points="340,645 738,645 738,1000 340,1000" fill="url(#zicmu-omicoa-stripes)" stroke="#191525" stroke-width="9"/><polygon points="738,645 1000,645 1000,1000 738,1000" fill="url(#zicmu-omicoa-dashes)" stroke="#191525" stroke-width="9"/><g transform="translate(813 275) rotate(0) scale(1.7)">
+      
+      <g fill="#FFFAF0" stroke="#191525" stroke-width="2.2"><circle r="43"/></g>
+    </g><g transform="translate(794 740) rotate(16) scale(1.7190444735344501)">
+      <g transform="translate(4 4)" fill="#191525" stroke="#191525" stroke-width="2.2"><path d="M-9-48H22L5-15H43L-27 51L-13 8H-43Z"/></g>
+      <g fill="#FFED00" stroke="#191525" stroke-width="2.2"><path d="M-9-48H22L5-15H43L-27 51L-13 8H-43Z"/></g>
+    </g><g transform="translate(421 404.3333333333333) rotate(-16) scale(4.863107428234071)">
+      <g transform="translate(4 4)" fill="#191525" stroke="#191525" stroke-width="2.2"><path d="M-49 17L-24-12L-5 5L15-26L35-7L49-20L49 6L34 21L17 5L-2 34L-22 16L-38 35Z"/></g>
+      <g fill="#F66CAF" stroke="#191525" stroke-width="2.2"><path d="M-49 17L-24-12L-5 5L15-26L35-7L49-20L49 6L34 21L17 5L-2 34L-22 16L-38 35Z"/></g>
+    </g></g>
+</svg>

@@ -1,0 +1,23 @@
+{
+  "package": "com.zicmu.app",
+  "certificates": [
+    {
+      "purpose": "app-signing",
+      "alias": "zicmu-app-signing",
+      "algorithm": "RSA",
+      "bits": 4096,
+      "certificate": "app-signing-certificate.pem",
+      "sha256": "a7841400e4f811754526bce06fce329d6cacc3abc82642a9be7eb26eb27d5f98",
+      "sha1": "1336a5277faa537d7c2f54bdef04498ba2847226"
+    },
+    {
+      "purpose": "upload",
+      "alias": "zicmu-upload",
+      "algorithm": "RSA",
+      "bits": 4096,
+      "certificate": "upload-certificate.pem",
+      "sha256": "eed64c152d1942cdc6caeb81d4455f4ad591086ac1b68f48c262046f18732d61",
+      "sha1": "4a9ed990b331dcc30cb54b73289435838d66042c"
+    }
+  ]
+}

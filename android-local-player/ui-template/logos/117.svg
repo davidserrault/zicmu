@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 1000 1000" overflow="hidden">
+  <title>Pochette Zicmu · Orbite · triangle</title>
+  <defs>
+      <pattern id="zicmu-sadl3n-grid" width="105" height="105" patternUnits="userSpaceOnUse">
+        <rect width="105" height="105" fill="#FFFAF0"/>
+        <path d="M0 105V0H105" fill="none" stroke="#191525" stroke-width="5"/>
+      </pattern>
+      <pattern id="zicmu-sadl3n-stripes" width="31" height="31" patternUnits="userSpaceOnUse" patternTransform="rotate(52)">
+        <rect width="31" height="31" fill="#FFFAF0"/>
+        <rect width="15" height="31" fill="#191525"/>
+      </pattern>
+      <pattern id="zicmu-sadl3n-dashes" width="108" height="102" patternUnits="userSpaceOnUse" patternTransform="rotate(20)">
+        <rect width="108" height="102" fill="#FFFAF0"/>
+        <path d="M17 24l14-9M68 19l7 16M38 64l-5 13M77 77l14-8M2 94l10-5" fill="none" stroke="#191525" stroke-width="7" stroke-linecap="round"/>
+      </pattern>
+    </defs>
+  <g><rect x="0" y="0" width="1000" height="1000" fill="#FFED00"/><circle cx="760" cy="680" r="486" fill="url(#zicmu-sadl3n-grid)" stroke="#191525" stroke-width="10"/><circle cx="165" cy="218" r="148" fill="url(#zicmu-sadl3n-dashes)" stroke="#191525" stroke-width="10"/><polygon points="0,730 292,531 379,1000 0,1000" fill="#48D6CE" stroke="#191525" stroke-width="9"/><g transform="translate(780 195) rotate(-18) scale(2.3)">
+      <g transform="translate(4 4)" fill="#191525" stroke="#191525" stroke-width="2.2"><path d="M-51-5L-9-45L51 5L9 45Z"/></g>
+      <g fill="#48D6CE" stroke="#191525" stroke-width="2.2"><path d="M-51-5L-9-45L51 5L9 45Z"/></g>
+    </g><g transform="translate(226 740) rotate(-3) scale(1.3375742273172364)">
+      <g transform="translate(4 4)" fill="#191525" stroke="#191525" stroke-width="2.2"><circle r="43"/></g>
+      <g fill="#48D6CE" stroke="#191525" stroke-width="2.2"><circle r="43"/></g>
+    </g><g transform="translate(643 494.6666666666667) rotate(3) scale(4.810055709583685)">
+      <g transform="translate(4 4)" fill="#191525" stroke="#191525" stroke-width="2.2"><path d="M-3-49L50 43H-50Z"/></g>
+      <g fill="#F66CAF" stroke="#191525" stroke-width="2.2"><path d="M-3-49L50 43H-50Z"/></g>
+    </g></g>
+</svg>

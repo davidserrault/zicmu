@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 1000 1000" overflow="hidden">
+  <title>Pochette Zicmu · Grand arc · cercle</title>
+  <defs>
+      <pattern id="zicmu-1r6uore-grid" width="99" height="99" patternUnits="userSpaceOnUse">
+        <rect width="99" height="99" fill="#FFFAF0"/>
+        <path d="M0 99V0H99" fill="none" stroke="#191525" stroke-width="5"/>
+      </pattern>
+      <pattern id="zicmu-1r6uore-stripes" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(48)">
+        <rect width="40" height="40" fill="#FFFAF0"/>
+        <rect width="19" height="40" fill="#191525"/>
+      </pattern>
+      <pattern id="zicmu-1r6uore-dashes" width="108" height="102" patternUnits="userSpaceOnUse" patternTransform="rotate(26)">
+        <rect width="108" height="102" fill="#FFFAF0"/>
+        <path d="M17 24l14-9M68 19l7 16M38 64l-5 13M77 77l14-8M2 94l10-5" fill="none" stroke="#191525" stroke-width="7" stroke-linecap="round"/>
+      </pattern>
+    </defs>
+  <g transform="translate(1000 0) scale(-1 1)"><rect x="0" y="0" width="1000" height="1000" fill="#191525"/><circle cx="95" cy="940" r="682" fill="#48D6CE"/><circle cx="95" cy="940" r="495" fill="url(#zicmu-1r6uore-stripes)" stroke="#191525" stroke-width="11"/><polygon points="580,0 1000,0 1000,590" fill="url(#zicmu-1r6uore-grid)" stroke="#191525" stroke-width="9"/><polygon points="1000,700 1000,1000 747,1000" fill="url(#zicmu-1r6uore-dashes)" stroke="#191525" stroke-width="9"/><g transform="translate(218 202) rotate(12) scale(2.15)">
+      
+      <g fill="#F66CAF" stroke="#191525" stroke-width="2.2"><path d="M-51-5L-9-45L51 5L9 45Z"/></g>
+    </g><g transform="translate(226 740) rotate(17) scale(1.622235392103903)">
+      <g transform="translate(4 4)" fill="#191525" stroke="#191525" stroke-width="2.2"><path d="M-51-5L-9-45L51 5L9 45Z"/></g>
+      <g fill="#48D6CE" stroke="#191525" stroke-width="2.2"><path d="M-51-5L-9-45L51 5L9 45Z"/></g>
+    </g><g transform="translate(638.5 462.6666666666667) rotate(-17) scale(5.4663930302253)">
+      <g transform="translate(4 4)" fill="#191525" stroke="#191525" stroke-width="2.2"><circle r="43"/></g>
+      <g fill="#FFED00" stroke="#191525" stroke-width="2.2"><circle r="43"/></g>
+    </g></g>
+</svg>
